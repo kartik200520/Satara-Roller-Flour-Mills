@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Satara Roller Flour Mills – premium flour since 1981</title>
+  <meta name="description" content="Satara Roller Flour Mills – leading flour mill in Western India. Enriched multi‑page site with 16+ products, detailed infrastructure, quality, marketing, jobs, news, contact.">
+  <meta name="keywords" content="Satara flour mill, atta, maida, sooji, infrastructure, quality policy, marketing, jobs, 7 new products">
+  <meta name="author" content="Satara Roller Flour Mills">
+  <meta property="og:title" content="Satara Roller Flour Mills Pvt Ltd – expanded">
+  <meta property="og:description" content="Premium quality flour from the heart of Satara. Family‑owned since 1981. Now with 7 new products and enriched pages.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1584775977452-5c1c5e4f5b3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e1e2f;
+      background-color: #fdfaf6;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+
+    /* navbar (same) */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid #f0e4d8;
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+    }
+    .logo h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #b45f2b;
+      letter-spacing: -0.5px;
+      position: relative;
+      display: inline-block;
+    }
+    .logo h1::after {
+      content: "🌾";
+      font-size: 1.2rem;
+      position: absolute;
+      right: -24px;
+      top: 0;
+      opacity: 0.7;
+      animation: floatWheat 2s infinite ease-in-out;
+    }
+    @keyframes floatWheat {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+      100% { transform: translateY(0); }
+    }
+    .logo span {
+      font-size: 0.75rem;
+      display: block;
+      color: #5f5f70;
+      font-weight: 400;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2d2d3a;
+      padding: 6px 0;
+      font-size: 0.95rem;
+      position: relative;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #b45f2b;
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active-page::after { width: 100%; }
+    .nav-links a:hover, .nav-links a.active-page { color: #b45f2b; }
+    .nav-links .contact-btn {
+      background: #b45f2b;
+      color: white !important;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      margin-left: 0.5rem;
+      box-shadow: 0 4px 10px rgba(180,95,43,0.3);
+      transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+    .nav-links .contact-btn:hover {
+      background: #8f4a1f;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(180,95,43,0.4);
+    }
+    .nav-links .contact-btn::after { display: none; }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: white;
+      min-width: 220px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      border-radius: 16px;
+      padding: 8px 0;
+      z-index: 1000;
+      top: 100%;
+      left: 0;
+      margin-top: 5px;
+      border: 1px solid #f0e4d8;
+    }
+    .dropdown-content a {
+      padding: 10px 20px;
+      display: block;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .dropdown-content a::after { display: none; }
+    .dropdown:hover .dropdown-content { display: block; }
+    @media (max-width: 900px) {
+      .dropdown-content { position: static; box-shadow: none; border: none; background: transparent; padding-left: 20px; }
+      .dropdown:hover .dropdown-content { display: none; }
+    }
+
+    .page { display: none; }
+    .page.active-page { display: block; }
+
+    .page-header {
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      padding: 100px 0;
+      text-align: center;
+      color: white;
+      isolation: isolate;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: -1;
+    }
+    .page-header h2 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      animation: fadeInDown 0.8s;
+    }
+    .page-header p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 1rem auto 0;
+      opacity: 0.9;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section { padding: 70px 0; }
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: #b45f2b;
+      border-radius: 2px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 10px 30px -5px rgba(0,0,0,0.05);
+      border: 1px solid #f0e4d8;
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.4s;
+      height: 100%;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 30px 45px -10px rgba(156, 99, 44, 0.25);
+    }
+    .card-icon { font-size: 2.5rem; color: #b45f2b; margin-bottom: 20px; }
+    .card-img {
+      width: 100%; height: 200px; object-fit: cover; border-radius: 16px; margin-bottom: 20px;
+      transition: transform 0.5s;
+    }
+    .card:hover .card-img { transform: scale(1.03); }
+
+    .product-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; margin-top: 40px;
+    }
+    .product-card {
+      background: white; border-radius: 24px; padding: 20px; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.05);
+      transition: all 0.4s; text-align: center; border: 1px solid #f0e4d8;
+    }
+    .product-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 30px 45px -10px rgba(156, 99, 44, 0.25);
+    }
+    .product-img {
+      width: 100%; height: 200px; object-fit: cover; border-radius: 16px; margin-bottom: 15px;
+      transition: transform 0.5s;
+    }
+    .product-card:hover .product-img { transform: scale(1.03); }
+
+    .rating-bar {
+      background: #f0e5d8; padding: 15px 0;
+      border-bottom: 1px solid #e0d5c8;
+    }
+    .rating-bar .container {
+      display: flex; align-items: center; justify-content: center; gap: 30px; flex-wrap: wrap;
+    }
+    .stars { color: #f5b342; font-size: 1.5rem; letter-spacing: 4px; }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: white; border-radius: 30px;
+      padding: 50px; box-shadow: 0 15px 30px -10px rgba(0,0,0,0.05); margin-top: 30px;
+    }
+    .info-item { display: flex; align-items: center; gap: 15px; margin-bottom: 22px; font-size: 1.1rem; }
+    .map-container {
+      border-radius: 20px; overflow: hidden; height: 350px; box-shadow: 0 20px 30px -10px rgba(0,0,0,0.2);
+      border: 3px solid #fff; transition: 0.3s;
+    }
+    .map-container:hover { box-shadow: 0 25px 40px -8px #b45f2b66; }
+    .map-container iframe { width: 100%; height: 100%; }
+
+    footer {
+      background: #1f2a36; color: #dbdbdb; padding: 40px 0 20px; margin-top: 40px;
+    }
+    .footer-content { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; }
+    .social-links a {
+      color: white; background: #354455; width: 38px; height: 38px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; margin-right: 10px;
+      transition: all 0.3s;
+    }
+    .social-links a:hover { background: #b45f2b; transform: rotate(360deg); }
+    .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid #354455; }
+
+    .grid-2 { display: grid; gap: 40px; grid-template-columns: repeat(2,1fr); margin-top: 40px; }
+    .grid-3 { display: grid; gap: 30px; grid-template-columns: repeat(3,1fr); margin-top: 40px; }
+    .grid-4 { display: grid; gap: 25px; grid-template-columns: repeat(4,1fr); margin-top: 40px; }
+    @media (max-width: 900px) { .grid-2, .grid-3, .grid-4, .contact-grid { grid-template-columns: 1fr; } }
+    .badge-new { background: #e03a3a; color: white; padding: 2px 8px; border-radius: 20px; margin-left: 6px; font-size: 0.8rem; }
+    .btn-small {
+      background: #b45f2b; color: white; border: none; padding: 10px 20px; border-radius: 40px;
+      font-weight: 600; cursor: pointer; transition: 0.3s; display: inline-block; margin-top: 15px;
+    }
+    .btn-small:hover { background: #8f4a1f; transform: translateY(-2px); }
+    .stat-number { font-size: 2.2rem; font-weight: 700; color: #b45f2b; }
+    .timeline-item { background: #fff5eb; border-radius: 20px; padding: 20px; border-left: 6px solid #b45f2b; }
+    .form-group { margin-bottom: 20px; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 14px 18px; border: 1px solid #e0d5c8; border-radius: 40px; font-family: 'Inter', sans-serif;
+    }
+    .form-group textarea { border-radius: 30px; resize: vertical; }
+    .testimonial { background: #fcf5ef; border-radius: 30px; padding: 30px; font-style: italic; }
+    .team-member { text-align: center; }
+    .team-member img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #b45f2b; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <div class="logo">
+        <h1>Satara Roller Flour Mills</h1>
+        <span>Since 1981 · Pure & Fresh</span>
+      </div>
+      <nav class="nav-links">
+        <a class="page-link" data-page="home">Home</a>
+        <a class="page-link" data-page="about">About Us</a>
+        <div class="dropdown">
+          <a class="page-link" data-page="infra">Infrastructure <i class="fas fa-chevron-down" style="font-size:0.7rem; margin-left:4px;"></i></a>
+          <div class="dropdown-content">
+            <a class="page-link" data-page="quality">Quality Policy</a>
+            <a class="page-link" data-page="marketing">Marketing</a>
+            <a class="page-link" data-page="jobs">Jobs & Career</a>
+            <a class="page-link" data-page="news">News & Events</a>
+          </div>
+        </div>
+        <a class="page-link" data-page="products">Products</a>
+        <a class="page-link" data-page="contact">Contact Us</a>
+        <a class="contact-btn page-link" data-page="contact">+91 2162 244495</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HOME page (expanded) -->
+  <div id="page-home" class="page active-page">
+    <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1584775977452-5c1c5e4f5b3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+      <div class="container">
+        <h2 data-aos="fade-down">Leading Flour Mill of Western India</h2>
+        <p data-aos="fade-up" data-aos-delay="100">Premium quality flour for the baking industry & households since 1981</p>
+        <div class="btn-group" style="margin-top: 2rem;" data-aos="zoom-in">
+          <a class="btn-primary page-link" data-page="products" style="background:#b45f2b; color:white; padding:12px 32px; border-radius:40px; display:inline-block; font-weight:600; border:2px solid transparent; cursor:pointer;">Our Products</a>
+          <a class="btn-secondary page-link" data-page="contact" style="background:transparent; color:white; border-color:white; padding:12px 32px; border-radius:40px; display:inline-block; font-weight:600; border:2px solid; cursor:pointer;">Reach Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="rating-bar">
+      <div class="container">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <div class="rating-text"><strong>4.5</strong> · 69 Google reviews</div>
+        <div class="review-quote"><i class="fas fa-quote-left"></i> Trusted since 1981 <i class="fas fa-quote-right"></i></div>
+      </div>
+    </div>
+    <div class="container section">
+      <h2 class="section-title" data-aos="fade-right">Welcome to SRFM</h2>
+      <p style="font-size:1.2rem; max-width:900px;" data-aos="fade-up">Satara Roller Flour Mills is among the leading flour mills in Western India, producing premium quality flour for the baking industry since 1981. Family‑run with commitment to purity and innovation.</p>
+      <div class="grid-4" style="margin-top:40px;">
+        <div class="card" data-aos="zoom-in"><span class="stat-number">44+</span><h4>Years of excellence</h4><p>Four generations of milling knowledge</p></div>
+        <div class="card" data-aos="zoom-in" data-aos-delay="50"><span class="stat-number">150</span><h4>MT / day</h4><p>Production capacity</p></div>
+        <div class="card" data-aos="zoom-in" data-aos-delay="100"><span class="stat-number">120+</span><h4>Skilled staff</h4><p>Dedicated team</p></div>
+        <div class="card" data-aos="zoom-in" data-aos-delay="150"><span class="stat-number">2500+</span><h4>Retail touchpoints</h4><p>Across 3 states</p></div>
+      </div>
+      <!-- extra stats: farmers, awards -->
+      <div class="grid-3" style="margin-top:40px;">
+        <div class="card"><i class="fas fa-tractor card-icon"></i><h4>2,500+ farmers</h4><p>Directly partnered with wheat growers in MP, Maharashtra.</p></div>
+        <div class="card"><i class="fas fa-award card-icon"></i><h4>7 industry awards</h4><p>Best Quality Flour Mill 2023 (Roller Flour Millers Association).</p></div>
+        <div class="card"><i class="fas fa-leaf card-icon"></i><h4>20% solar powered</h4><p>50kW rooftop installation, reducing carbon footprint.</p></div>
+      </div>
+      <!-- testimonials -->
+      <h3 class="section-title" style="margin-top:60px;">What our customers say</h3>
+      <div class="grid-2">
+        <div class="testimonial" data-aos="fade-right"><i class="fas fa-quote-left fa-2x" style="color:#b45f2b;"></i><p>Satara’s atta gives the perfect softness to our bhakris. Consistent quality for 15 years.</p><strong>– Anand Bakers, Kolhapur</strong></div>
+        <div class="testimonial" data-aos="fade-left"><i class="fas fa-quote-left fa-2x" style="color:#b45f2b;"></i><p>We use their maida for pizza bases; gluten strength is excellent. Never had a complaint.</p><strong>– Pizza Hub, Pune</strong></div>
+      </div>
+      <!-- journey timeline -->
+      <div style="margin-top:70px;">
+        <h3 class="section-title">Our journey</h3>
+        <div class="grid-3">
+          <div class="timeline-item" data-aos="fade-up"><strong>1981</strong> – Founded by late Shri G.D. Patil with a 30MT/day unit.</div>
+          <div class="timeline-item" data-aos="fade-up" data-aos-delay="50"><strong>2005</strong> – Expanded to 100MT/day; ISO 9001 certified.</div>
+          <div class="timeline-item" data-aos="fade-up" data-aos-delay="100"><strong>2024</strong> – Solar power installation & new product lines.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT page (expanded with team) -->
+  <div id="page-about" class="page">
+    <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1615470948868-1bb7f7e1e2c5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+      <div class="container"><h2>About Us</h2><p>Four decades of milling excellence</p></div>
+    </div>
+    <div class="container section">
+      <div class="grid-2">
+        <div class="card" data-aos="fade-right">
+          <div class="card-icon"><i class="fas fa-industry"></i></div>
+          <h3>Decades of Excellence</h3>
+          <p><strong>Satara Roller Flour Mills Pvt Ltd</strong> was founded in 1981 by late Shri. G.D. Patil. Over the years, we have grown into a modern facility equipped with state‑of‑the‑art roller mills, purifiers, and packaging lines, while retaining traditional values of quality and trust.</p>
+          <p>Our team of 120+ skilled workers and technicians works round the clock to produce atta, maida, sooji, and specialty flours that reach millions of kitchens and bakeries across Maharashtra, Karnataka, and Goa. We are ISO 22000 certified.</p>
+          <p><i class="fas fa-check-circle" style="color:#b45f2b;"></i> <strong>Mission:</strong> Deliver pure, nutritious flour with sustainable practices.<br>
+          <i class="fas fa-check-circle" style="color:#b45f2b;"></i> <strong>Vision:</strong> Become the most trusted flour brand in Western India.</p>
+        </div>
+        <div class="about-image" data-aos="fade-left">
+          <img src="https://thumbs.dreamstime.com/b/inside-old-wooden-flour-grinding-mill-inside-old-wooden-flour-grinding-mill-interior-retro-wooden-watermill-old-418087762.jpg" alt="Modern flour mill interior" style="width:100%; border-radius:24px;">
+        </div>
+      </div>
+      <!-- Founder's message -->
+      <div class="card" style="margin-top:40px;" data-aos="fade-up">
+        <h4>Message from the Managing Director</h4>
+        <div style="display:flex; gap:30px; flex-wrap:wrap; align-items:center;">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" style="width:120px; height:120px; border-radius:50%; object-fit:cover; border:4px solid #b45f2b;" alt="MD">
+          <p style="flex:1;">“For 44 years, our family has been committed to providing the purest flour. We believe in blending modern technology with traditional ethics. Every bag that leaves our mill carries our promise of nutrition and taste.” – Mr. R. G. Patil, MD</p>
+        </div>
+      </div>
+      <!-- Team members -->
+      <h3 class="section-title" style="margin-top:50px;">Key team</h3>
+      <div class="grid-3">
+        <div class="team-member"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="QC head"><h4>Mrs. S. Patil</h4><p>Head of Quality, 22 yrs experience</p></div>
+        <div class="team-member"><img src="https://randomuser.me/api/portraits/men/46.jpg" alt="Production head"><h4>Mr. A. Deshmukh</h4><p>Production Manager, 18 yrs</p></div>
+        <div class="team-member"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Marketing"><h4>Ms. P. Joshi</h4><p>Marketing Director, 12 yrs</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFRASTRUCTURE (expanded) -->
+  <div id="page-infra" class="page">
+    <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1581092583538-6e8f8b7a9b9a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+      <div class="container"><h2>Infrastructure</h2><p>State‑of‑the‑art milling facility</p></div>
+    </div>
+    <div class="container section">
+      <div class="grid-3">
+        <div class="card" data-aos="flip-left"><img class="card-img" src="https://tiimg.tistatic.com/fp/1/006/134/wheat-flour-milling-line-133.jpg" alt="mill"><h3>Spacious Mill</h3><p>Spread over 2 acres in Old MIDC, capacity 150 MT/day. Equipped with 10 roller stands (Buhler), 6 purifiers, plansifters.</p></div>
+        <div class="card" data-aos="flip-left" data-aos-delay="50"><img class="card-img" src="https://media.istockphoto.com/id/1265152017/photo/boys-are-enjoying-learning-in-the-home-laboratory.jpg?s=612x612&w=0&k=20&c=UkwE3oiFTTPzwSXfGZScYXDWUrbLHsBhJ5HDPGOJCn8=" alt="lab"><h3>In-house Lab</h3><p>Fully equipped with NABL protocol equipment: gluten tester, falling number, moisture meters, farinograph.</p></div>
+        <div class="card" data-aos="flip-left" data-aos-delay="100"><img class="card-img" src="https://thumbs.dreamstime.com/b/farmer-hand-holding-grain-storage-silos-handful-harvested-wheat-kernels-representing-agricultural-abundance-global-food-430238640.jpg" alt="silos"><h3>Modern Silos</h3><p>1000 MT grain storage, temperature‑controlled with aeration to preserve kernel quality.</p></div>
+        <div class="card" data-aos="flip-left"><img class="card-img" src="https://5.imimg.com/data5/SELLER/Default/2025/11/559860005/FP/QS/TZ/185269217/gemini-generated-image-k0yetfk0yetfk0ye-500x500.png" alt="packaging"><h3>Automated Packaging</h3><p>High‑speed lines (500 bags/hour), nitrogen flushing for extended freshness. 1kg to 50kg options.</p></div>
+        <div class="card" data-aos="flip-left" data-aos-delay="50"><img class="card-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9FaX0KJC3yENyz4c5Nf7xhSDt1zDtJRHXuQ&s" alt="solar"><h3>Solar Power</h3><p>50kW solar rooftop – sustainable milling, 20% energy from renewables.</p></div>
+        <div class="card" data-aos="flip-left" data-aos-delay="100"><img class="card-img" src="https://thumbs.dreamstime.com/b/bags-flour-warehouse-flour-factory-flour-stock-mill-warehouse-67611124.jpg" alt="warehouse"><h3>Warehousing</h3><p>5000 sq.ft. finished goods warehouse with FIFO management.</p></div>
+      </div>
+      <!-- additional machinery details -->
+      <div class="card" style="margin-top:40px;" data-aos="fade-up">
+        <h4>Key machinery</h4>
+        <ul style="columns:2;">
+          <li>10 roller mills (Buhler / Ocrim)</li>
+          <li>6 double purifiers</li>
+          <li>Plansifters (600μm mesh)</li>
+          <li>Entoleter scourers</li>
+          <li>Automatic packing line (10 heads)</li>
+          <li>Moisture control system</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUALITY (expanded) -->
+  <div id="page-quality" class="page">
+    <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+      <div class="container"><h2>Quality Policy</h2><p>No additives, no compromises</p></div>
+    </div>
+    <div class="container section">
+      <div class="grid-2">
+        <div class="card" data-aos="fade-up"><img class="card-img" src="https://www.shutterstock.com/image-photo/modern-electrical-mill-machinery-production-260nw-2008272482.jpg" alt="certificate"><h3>Stringent Standards</h3><p>FSSAI, HACCP, ISO 22000 certified. Every batch traceable from farm to bag.</p></div>
+        <div class="card" data-aos="fade-up" data-aos-delay="50"><img class="card-img" src="https://focus.neolife.com/wp-content/uploads/2025/02/wheat.jpg" alt="farm"><h3>Farm-to-Mill Traceability</h3><p>Direct sourcing from certified farms in MP and Maharashtra. 100% identity preserved.</p></div>
+      </div>
+      <div class="grid-3" style="margin-top:40px;">
+        <div class="card"><i class="fas fa-check-circle card-icon" style="color:#27ae60;"></i><h4>100% Purity</h4><p>No chemical additives, bleaching agents or improvers. Stone-ground options available.</p></div>
+        <div class="card"><i class="fas fa-tachometer-alt card-icon" style="color:#e67e22;"></i><h4>Daily testing</h4><p>Moisture, gluten, ash content, falling number checked every shift. 20+ parameters.</p></div>
+        <div class="card"><i class="fas fa-award card-icon" style="color:#f1c40f;"></i><h4>Certified lab</h4><p>In-house NABL standard equipment, third-party audits every quarter.</p></div>
+      </div>
+      <!-- quality process steps -->
+      <div class="grid-3" style="margin-top:40px;">
+        <div class="card"><span class="stat-number">1</span><h4>Raw wheat inspection</h4><p>Protein, moisture, foreign matter tested before unloading.</p></div>
+        <div class="card"><span class="stat-number">2</span><h4>In-process checks</h4><p>Every 2 hours – granulation, ash, color.</p></div>
+        <div class="card"><span class="stat-number">3</span><h4>Final product hold</h4><p>Batch released only after micro tests.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS (expanded with 7 new = 16 total) -->
+  <div id="page-products" class="page">
+    <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1584775977452-5c1c5e4f5b3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+      <div class="container"><h2>Our Products</h2><p>Wide range for every need (16+ products)</p></div>
+    </div>
+    <div class="container section">
+      <div class="product-grid">
+        <!-- original 9 (slightly refined) -->
+        <div class="product-card" data-aos="zoom-in"><img class="product-img" src="https://t4.ftcdn.net/jpg/01/20/00/55/360_F_120005524_K3y8Ku1CDDsDpQeZqFYgBksKmWDK0RcB.jpg" alt="Whole Wheat Atta"><h3>Whole Wheat Atta</h3><p>Chakki fresh, high-fiber. 1kg,5kg,10kg. Ideal for soft rotis.</p><span class="badge-new">Bestseller</span></div>
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="50"><img class="product-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrpkfk9g6t7z-7vft9cVoOXEdmQK1pCzct9Q&s" alt="Maida"><h3>Maida (All-purpose)</h3><p>Refined, unbleached, ideal for bakery, pizza base. Protein 9-10%.</p></div>
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="100"><img class="product-img" src="https://images.jdmagicbox.com/quickquotes/images_main/refine-wheat-semolina-suji-2212777306-uzto8606.jpg" alt="Sooji"><h3>Sooji (Semolina)</h3><p>Granular, golden for upma, rawa, sweets. Coarse & fine grades.</p></div>
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="150"><img class="product-img" src="https://themill.in/wp-content/uploads/2022/06/multigrain-mix.jpg" alt="Multigrain"><h3>Multigrain Mix</h3><p>Wholesome blend of wheat, jowar, bajra, ragi. No preservatives.</p></div>
+        <div class="product-card" data-aos="zoom-in"><img class="product-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBRBO4vhkjBzT8c6fOvyQKV8Oj1dHs5pHzvw&s" alt="Brown Bread Flour"><h3>Brown Bread Flour</h3><p>High gluten (12%), for commercial bakers. Atta with bran.</p></div>
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="50"><img class="product-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAJ_JeuK7g0IMx5GnYmUQ3uyUxhBLqtXri8Q&s" alt="Besan"><h3>Besan (Gram Flour)</h3><p>Pure chana dal, gluten‑free. 500g,1kg. High protein.</p></div>
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="100"><img class="product-img" src="https://aarogyamastu.in/wp-content/uploads/2022/06/ragi-flour.webp" alt="Ragi Flour"><h3>Ragi Flour <span class="badge-new">New</span></h3><p>Finger millet flour, rich in calcium. Ideal for health mixes.</p></div>
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="150"><img class="product-img" src="https://www.terraearthfood.com/cdn/shop/products/TerraJowarFlour_1_1024x1024.jpg?v=1626012493" alt="Jowar Flour"><h3>Jowar Flour</h3><p>White sorghum flour, gluten‑free, stone ground.</p></div>
+        <div class="product-card" data-aos="zoom-in"><img class="product-img" src="https://www.poshtik.in/cdn/shop/products/bajra_atta_Poshtik_52d93756-5573-4265-8cd8-db88a9b77306_600x.jpg?v=1626004309" alt="Bajra Flour"><h3>Bajra Flour</h3><p>Pearl millet flour, winter special. Freshly milled.</p></div>
+        <!-- 7 new products -->
+        <div class="product-card" data-aos="zoom-in"><img class="product-img" src="https://operafoods.com/wp-content/uploads/2023/06/Gluten-free-Flours-272x272.jpg" alt="Gluten Free Flour"><h3>Gluten Free Blend</h3><p>Rice, besan, ragi & corn starch – perfect for gluten-free diets.</p></div>
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="50"><img class="product-img" src="https://thumbs.dreamstime.com/b/flour-durum-wheat-good-quality-39971707.jpg" alt="Durum Wheat"><h3>Durum Wheat Flour</h3><p>High protein, for pasta, noodles. Coarse semolina type.</p></div>
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="100"><img class="product-img" src="https://static.vecteezy.com/system/resources/thumbnails/014/963/279/small/organic-natural-whole-grain-flour-in-a-wooden-spoon-and-wheat-seeds-ears-of-wheat-on-an-old-wooden-floor-free-photo.jpg" alt="Organic Atta"><h3>Organic Whole Wheat</h3><p>Certified organic, stone ground, chemical-free farming.</p></div>
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="150"><img class="product-img" src="https://www.nutraingredients.com/resizer/v2/ZVJONSECNBMK3BENKPWYI2MSVA.jpg?auth=99404a066a66c4455b3067e34282815aa8ee287a4eb27289ce372919624b1071&smart=true" alt="Fortified Atta"><h3>Fortified Atta</h3><p>Iron, folic acid, B12 added – government approved.</p></div>
+        <div class="product-card" data-aos="zoom-in"><img class="product-img" src="https://thumbs.dreamstime.com/b/raw-puff-pastry-dough-eggs-flour-dark-textured-table-flat-lay-408478003.jpg" alt="Pastry Flour"><h3>Pastry Flour</h3><p>Low protein (8%), soft wheat, for cakes & biscuits.</p></div>
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="50"><img class="product-img" src="https://bakefromscratch.com/wp-content/uploads/2020/07/AnglefoodCake271WD4x5.jpeg" alt="Cake Flour"><h3>Cake Flour</h3><p>Chlorine-free, ultra-fine, for spongy cakes.</p></div>
+        <div class="product-card" data-aos="zoom-in" data-aos-delay="100"><img class="product-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhpyEDOd4gaZzftbl7QQW4CBwNdgFYDLnDTA&s" alt="Pizza Flour"><h3>Pizza Flour 00</h3><p>Italian‑style, high gluten (13%), perfect for Neapolitan pizza.</p></div>
+      </div>
+      <p style="margin-top:50px; font-size:1.2rem; background:#f5eee7; padding:20px; border-radius:30px;">📦 Custom packaging available for hotels, bakeries, and institutions. Inquire for bulk rates and private labelling. Now with 16+ products.</p>
+    </div>
+  </div>
+
+  <!-- MARKETING (expanded) -->
+  <div id="page-marketing" class="page">
+    <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1569428034239-f9565e32e224?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+      <div class="container"><h2>Marketing & Reach</h2><p>Strong network across Western India</p></div>
+    </div>
+    <div class="container section">
+      <div class="grid-3">
+        <div class="card" data-aos="fade-up"><img class="card-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfh4LLuEVtc804dQcVGa8n2m5OjdCKPt-2Zw&s" alt="distribution"><h3>Distribution Network</h3><p>500+ wholesale partners, 2000+ retailers. Regular supply to modern trade (DMart, Star Bazaar).</p></div>
+        <div class="card" data-aos="fade-up" data-aos-delay="50"><img class="card-img" src="https://sataraflourmills.com/img/logo.png" alt="private label"><h3>Private Labeling</h3><p>Custom packaging for supermarket chains, hotels, and industrial bakers. 20+ active private labels.</p></div>
+        <div class="card" data-aos="fade-up" data-aos-delay="100"><img class="card-img" src="https://media.newindianexpress.com/TNIE%2Fimport%2F2022%2F7%2F19%2Foriginal%2Fwheat-production-India8.jpg?w=480&auto=format%2Ccompress&fit=max" alt="export"><h3>Export Initiative</h3><p>First container to Dubai (2024). Exploring SE Asia & Gulf markets – Oman, Qatar.</p></div>
+      </div>
+      <div style="margin-top:40px; background:#fff; padding:30px; border-radius:30px;">
+        <h4>Key markets & clients:</h4>
+        <p>Maharashtra, Goa, Karnataka, and expanding to Gujarat. Institutional buyers: 50+ hospitals, 100+ hostels, 30+ canteens. Also supply to popular restaurant chains like <strong>Madhura Restaurant, Prakash Hotel</strong>. Export volume grew 40% in 2024.</p>
+      </div>
+      <!-- stats -->
+      <div class="grid-2" style="margin-top:40px;">
+        <div class="card"><span class="stat-number">₹50Cr</span><h4>Annual turnover</h4></div>
+        <div class="card"><span class="stat-number">3</span><h4>States + 2 export destinations</h4></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOBS (expanded) -->
+  <div id="page-jobs" class="page">
+    <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1598519417502-4b7f5d7b4b3d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+      <div class="container"><h2>Jobs & Career</h2><p>Join our family</p></div>
+    </div>
+    <div class="container section">
+      <div class="grid-2">
+        <div class="card" data-aos="fade-right"><img class="card-img" src="https://benfurney.com/wp-content/uploads/2022/01/BFFM-Mill-0G0A3242-scaled.jpg" alt="team"><h3>Join Our Team</h3><p>Looking for millers, QC, sales. Send CV to career@sataraflourmills.com. We offer competitive salary + training + PF/ESIC.</p></div>
+        <div class="card" data-aos="fade-left"><img class="card-img" src="https://img.freepik.com/premium-photo/closeup-hands-worker-holds-grain-production-white-flour-automated-modern-mill-bread_629685-3302.jpg?w=360" alt="apprentice"><h3>Apprenticeship</h3><p>6‑month paid internship for food tech students. Apply by Dec 2025. Stipend ₹12k/month, certification provided.</p></div>
+      </div>
+      <div class="card" style="margin-top:40px;">
+        <h4>Current openings (10+ positions)</h4>
+        <ul style="columns:2; list-style:disc; padding-left:20px;">
+          <li>Flour mill operator (3 yrs exp) – Satara</li>
+          <li>Quality control executive (food tech) – freshers can apply</li>
+          <li>Sales representative (Maharashtra, Goa)</li>
+          <li>Packaging supervisor – night shift</li>
+          <li>Assistant electrician – with ITI</li>
+          <li>Shift incharge (milling) – 5+ yrs</li>
+          <li>Lab technician – experienced</li>
+          <li>Marketing coordinator – digital skills</li>
+          <li>Warehouse assistant – immediate</li>
+          <li>Admin executive – Satara office</li>
+        </ul>
+        <p style="margin-top:20px;">📧 Send resume: hr@sataraflourmills.com | Apply by 30th April 2026.</p>
+      </div>
+      <!-- benefits -->
+      <div class="grid-3" style="margin-top:40px;">
+        <div class="card"><i class="fas fa-medal card-icon"></i><h4>Training</h4><p>Regular upskilling & safety programs.</p></div>
+        <div class="card"><i class="fas fa-birthday-cake card-icon"></i><h4>Celebrations</h4><p>Family events, annual bonus.</p></div>
+        <div class="card"><i class="fas fa-bus card-icon"></i><h4>Transport</h4><p>Pick & drop for shift workers.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWS (expanded) -->
+  <div id="page-news" class="page">
+    <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1584775977452-5c1c5e4f5b3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+      <div class="container"><h2>News & Events</h2><p>Latest updates</p></div>
+    </div>
+    <div class="container section">
+      <div class="grid-3">
+        <div class="card" data-aos="flip-up"><img class="card-img" src="https://static.vecteezy.com/system/resources/previews/010/564/596/non_2x/44-anniversary-celebration-design-luxurious-golden-color-44-years-anniversary-design-free-vector.jpg" alt="celebration"><span class="badge-new">NEW</span><h3>44 Years Celebration</h3><p>Nov 2025: celebrating with customers and staff. Special discounts for retailers & lucky draw.</p></div>
+        <div class="card" data-aos="flip-up" data-aos-delay="50"><img class="card-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnyihBHxbf_2cxaU0D5BhhbgbIrVTGChtsJw&s" alt="packaging"><h3>New Packaging Launch</h3><p>Oct 2025: eco-friendly, resealable packs for atta and multigrain. 30% recycled material.</p></div>
+        <div class="card" data-aos="flip-up" data-aos-delay="100"><img class="card-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiIry2C2cS7F3UOjnV-nvYgOIYNi7jzZ6nSw&s" alt="procurement"><h3>Wheat Procurement Drive</h3><p>Sep 2025: sourcing high-protein wheat from MP, 10,000 MT target. Direct farmer partnerships.</p></div>
+        <div class="card" data-aos="flip-up"><img class="card-img" src="https://static.wixstatic.com/media/a003fd_4f1878a8067b4919b82f89b53607e1ac~mv2.jpg/v1/fill/w_568,h_378,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/a003fd_4f1878a8067b4919b82f89b53607e1ac~mv2.jpg" alt="Solar"><h3>Solar Expansion</h3><p>Aug 2025: 50kW solar plant commissioned – green milling, reduced diesel usage.</p></div>
+        <div class="card" data-aos="flip-up" data-aos-delay="50"><img class="card-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLi5TdWqtCifXIMEEAiE1u1OjZaXc1EbaqtQ&s" alt="Award"><h3>Quality Award 2025</h3><p>Received "Best Flour Mill – West Zone" from Food Association of India.</p></div>
+        <div class="card" data-aos="flip-up" data-aos-delay="100"><img class="card-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTPai4tc8IO80tyFh3DVIXmZ77bz_XakZH5A&s" alt="Export"><h3>First Export to UAE</h3><p>Container of atta & maida shipped to Dubai in Jan 2025.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT (expanded with more contacts, map enhanced) -->
+  <div id="page-contact" class="page">
+    <div class="page-header" style="background-image: url('https://images.unsplash.com/photo-1584775977452-5c1c5e4f5b3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');">
+      <div class="container"><h2>Contact Us</h2><p>Visit or call us</p></div>
+    </div>
+    <div class="container section">
+      <div class="contact-grid">
+        <div class="contact-info" data-aos="fade-right">
+          <h3>Satara Roller Flour Mills Pvt Ltd</h3>
+          <div class="info-item"><i class="fas fa-map-marker-alt"></i><span>A 11, Old MIDC, Satara, MH 415004</span></div>
+          <div class="info-item"><i class="fas fa-phone-alt"></i><a href="tel:+912162244495">+91 2162 244495</a> (Sales / Marketing)</div>
+          <div class="info-item"><i class="fas fa-phone-alt"></i><a href="tel:+912162244496">+91 2162 244496</a> (Procurement / HR)</div>
+          <div class="info-item"><i class="fas fa-mobile-alt"></i><a href="tel:+919881234567">+91 98812 34567</a> (After‑hours emergency)</div>
+          <div class="info-item"><i class="fas fa-globe"></i><a href="#">www.sataraflourmills.com</a></div>
+          <div class="info-item"><i class="fas fa-clock"></i><div>Open 9:00–19:00 Mon–Sat, Sunday closed</div></div>
+          <div class="info-item"><i class="fas fa-envelope"></i><span>info@sataraflourmills.com, sales@sataraflourmills.com</span></div>
+        </div>
+        <div class="map-container" data-aos="fade-left">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.378479803997!2d74.02384131489432!3d17.676758087864197!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc239fc4759f61f%3A0x3462b8a585d3ef24!2sSatara%20Roller%20Flour%20Mills%20Pvt%20Ltd!5e0!3m2!1sen!2sin!4v1678901234567!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+      <!-- quick contact form -->
+      <div style="background:white; border-radius:30px; padding:40px; margin-top:40px; box-shadow:0 10px 30px -5px rgba(0,0,0,0.05);" data-aos="fade-up">
+        <h4>Send us a message</h4>
+        <div class="grid-2" style="gap:20px;">
+          <div class="form-group"><input type="text" placeholder="Your name"></div>
+          <div class="form-group"><input type="email" placeholder="Email"></div>
+          <div class="form-group" style="grid-column: span 2;"><textarea rows="3" placeholder="Your enquiry"></textarea></div>
+        </div>
+        <button class="btn-small" style="border:none;">Send <i class="fas fa-paper-plane"></i></button>
+        <p style="margin-top:15px;">📠 Fax: +91 2162 244496</p>
+      </div>
+      <!-- additional contact persons -->
+      <div class="grid-3" style="margin-top:40px;">
+        <div class="card"><i class="fas fa-user-tie card-icon"></i><h4>Mr. R. Patil (MD)</h4><p>md@sataraflourmills.com</p></div>
+        <div class="card"><i class="fas fa-user-tie card-icon"></i><h4>Mrs. S. Patil (QC)</h4><p>quality@sataraflourmills.com</p></div>
+        <div class="card"><i class="fas fa-user-tie card-icon"></i><h4>Mr. A. Deshmukh (Production)</h4><p>production@sataraflourmills.com</p></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h3 style="color:white;">SRFM</h3>
+          <p>Purity you can trust, freshness you can taste.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 style="color:white;">Quick Links</h4>
+          <p><a class="page-link" data-page="about" style="color:#c0b7ab; cursor:pointer;">About</a></p>
+          <p><a class="page-link" data-page="infra" style="color:#c0b7ab; cursor:pointer;">Infrastructure</a></p>
+          <p><a class="page-link" data-page="products" style="color:#c0b7ab; cursor:pointer;">Products</a></p>
+        </div>
+        <div class="footer-col">
+          <h4 style="color:white;">Address</h4>
+          <p>A 11, Old MIDC, Satara 415004</p>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>© 2025 Satara Roller Flour Mills</p></div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+    (function() {
+      const pages = document.querySelectorAll('.page');
+      const navLinks = document.querySelectorAll('.page-link');
+      function showPage(pageId) {
+        pages.forEach(p => p.classList.remove('active-page'));
+        const activePage = document.getElementById('page-' + pageId);
+        if (activePage) activePage.classList.add('active-page');
+        navLinks.forEach(link => {
+          link.classList.remove('active-page');
+          if (link.getAttribute('data-page') === pageId) link.classList.add('active-page');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => AOS.refresh(), 200);
+      }
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          showPage(this.getAttribute('data-page'));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
